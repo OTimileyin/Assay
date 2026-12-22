@@ -76,18 +76,18 @@ write *checkable* afterwards.
 What the hash binds: every claim the report consumed, attributed by source and
 URL, plus the severity, base severity, escalation state, mechanic bitset and
 accountability they produced. A verifier can re-scan and reproduce it exactly —
-with one known, documented exception: reports whose evidence embeds
-machine-dependent transport text ([#24](https://github.com/use-assay/Assay/issues/24),
-three of the ten on-chain hashes). The
+with one known, documented exception: hashes written before
+[#24](https://github.com/use-assay/Assay/issues/24) was fixed embed
+machine-dependent transport text (three of the ten on-chain hashes). The
 [evidence-only detector](transitions.md#evidence-only-changes) exists to
 classify exactly that case when a verifier hits it.
 
-What the hash does **not** bind: the scanner version
-([#40](https://github.com/use-assay/Assay/issues/40)), the network
-([#41](https://github.com/use-assay/Assay/issues/41)), or the check-set
-identity ([#42](https://github.com/use-assay/Assay/issues/42)). Until those
-land, `evidence_hash` proves *that* evidence produced this attestation, not
-*which code* turned the evidence into the verdict. See the threat model below.
+The scanner version, the network and the check set are bound too, under
+`assay-evidence-v4` ([which lines name
+them](verifying.md#which-scanner-network-and-checks-produced-it)). Hashes
+written under older encodings bind fewer of them, so for a v1 attestation
+`evidence_hash` proves *that* evidence produced it, not *which code* turned the
+evidence into the verdict. See the threat model below.
 
 The asset is keyed on its **Stellar Asset Contract address**, derived from the
 network passphrase (`stellar contract id asset`). The derivation is

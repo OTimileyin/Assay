@@ -428,8 +428,8 @@ mismatch under v4 is worth retrying under v1–v3 (`assay verify-preimage
 This is the two-command sketch. [verifying.md](verifying.md) is the full
 procedure: deriving the address for the network, reading the attestation, the
 `undetermined` scan that makes verification impossible rather than failed, and
-the third cause of a mismatch — the verifier's own environment, which is
-[#24](https://github.com/use-assay/Assay/issues/24) and is not fixed yet.
+the third cause of a mismatch — the verifier's own environment or scanner
+release.
 ### Or let the CLI do all three steps
 
 `assay verify` (issue #39) performs the re-scan, the hash recomputation and the

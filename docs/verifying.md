@@ -403,28 +403,26 @@ hash cannot tell you which. They are not equally likely or equally serious:
 2. **The attestation is wrong.** It does not correspond to the evidence the
    attester claims to have read. This is the case `evidence_hash` exists to
    make detectable, and the one to escalate.
-3. **Your environment differs from the attester's.** The evidence text is not
-   machine-independent today. When a source is unreachable, the raw transport
-   error is recorded verbatim and hashed — including a **DNS resolver address**
-   (`lookup nasdaq.finance on 10.255.255.254:53`), timeout text, and resolved
-   IPs. A verifier on another host gets different bytes, therefore a different
-   hash, **when nothing is wrong at all**.
+3. **Your environment or scanner differs from the attester's.** A
+   `stellar.toml` fetch failure is hashed as one of a closed set of categories
+   (`dns-failure`, `timeout`, `status N` and the rest, listed in
+   [contract-interface.md](contract-interface.md#canonicalization-of-fetch-failures)),
+   so resolver addresses and error wording no longer move the hash
+   ([#24](https://github.com/use-assay/Assay/issues/24), fixed). Two
+   differences remain. One host can reach a source that another cannot, which
+   changes the category or the evidence itself. And hashes written before the
+   fix contain the raw transport text, so they can only be reproduced from
+   those exact bytes: the 2026-09-17 audit found `BERKSHIRE`, `DOGE` and
+   `KALE` exposed this way, plus `REPO`, whose parser error is stable only
+   while the remote file is unchanged. Treat a mismatch on such an asset as
+   *inconclusive on cause* rather than as a failed verification.
 
-   This is [#24](https://github.com/use-assay/Assay/issues/24), it is not fixed,
-   and it means a mismatch is *not* by itself evidence of a bad attestation. The
-   fix is to normalise transport errors before they enter the preimage, which
-   changes the preimage and needs an `assay-evidence-v2` version bump; until
-   then, treat a mismatch on an asset whose `stellar.toml` did not resolve as
-   *inconclusive on cause* rather than as a failed verification. The
-   2026-09-17 audit found three of the ten on-chain hashes exposed this way —
-   `BERKSHIRE`, `DOGE`, and `KALE` — plus `REPO`, whose parser error is stable
-   only while the remote file is unchanged. Before you reach cause 2, check
-   whether the report's evidence contains a transport error and whether you are
-   on the same host as the attester.
+   A v4 preimage also names the scanner release, so re-scanning with a
+   different release gives a different hash even when the evidence is the same
+   (see [below](#which-scanner-network-and-checks-produced-it)).
 
-   The `preimage` from step 4 is what makes this diagnosable: diff it against a
-   preimage built on the attester's machine and the differing line says which
-   source, and which kind of failure, moved the bytes.
+   The `preimage` from step 4 is what makes this diagnosable: diff it against
+   the attester's preimage and the differing line says what moved the bytes.
 
 **unknown — the scan could not complete.** Step 3 returned
 `undetermined: true`. Verification is impossible, not failed: there is no
@@ -438,6 +436,24 @@ instead of to a single scan.
 timestamp of the write. `max_age_secs` in your own gate is the only freshness
 policy; Assay deliberately has none. An attestation that verifies and is a year
 old has not failed verification, but you should not act on it as current.
+
+## Which scanner, network and checks produced it
+
+The registry stores `preimage_version`, not the provenance itself. The hash
+commits to the provenance, so read it from a preimage that reproduces the
+stored hash (yours from step 4, or the attester's
+[offline bundle](offline-bundle.md)):
+
+| Line in the preimage | Present from | What it names |
+| --- | --- | --- |
+| `scanner` | v4 | the Assay module version, or `devel` for an unreleased build |
+| `network` | v3 | the passphrase of the ledger the facts were read from |
+| `checks` | v2 | the sorted IDs of the checks that ran |
+
+A line that is absent means the encoding did not bind it: it is unknown, not
+assumed. A v1 attestation names none of the three. To reproduce a v4 hash, use
+the release named on the `scanner` line. A `devel` value does not identify any
+particular code.
 
 ## Worked example: USDZ
 

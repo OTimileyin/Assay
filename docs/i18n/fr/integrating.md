@@ -369,9 +369,8 @@ est spécifié dans [contract-interface.md](../../contract-interface.md).
 C'est l'esquisse en deux commandes. [verifying.md](../../verifying.md) est la
 procédure complète : dériver l'adresse pour le réseau, lire l'attestation, le
 scan `undetermined` qui rend la vérification impossible plutôt qu'échouée, et la
-troisième cause d'une divergence — l'environnement du vérificateur lui-même, qui
-est [#24](https://github.com/use-assay/Assay/issues/24) et n'est pas encore
-corrigé.
+troisième cause d'une divergence — l'environnement du vérificateur lui-même ou
+la version de son scanner.
 
 ### Ou laisser la CLI faire les trois étapes
 

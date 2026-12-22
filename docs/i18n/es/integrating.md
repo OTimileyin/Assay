@@ -364,8 +364,8 @@ especificada en [contract-interface.md](../../contract-interface.md).
 Este es el esbozo de dos comandos. [verifying.md](../../verifying.md) es el
 procedimiento completo: derivar la dirección para la red, leer la atestación, el
 escaneo `undetermined` que hace la verificación imposible en lugar de fallida, y
-la tercera causa de una discrepancia — el propio entorno del verificador, que es
-[#24](https://github.com/use-assay/Assay/issues/24) y aún no está arreglado.
+la tercera causa de una discrepancia — el propio entorno del verificador o la
+versión de su escáner.
 
 ### O dejar que la CLI haga los tres pasos
 

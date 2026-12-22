@@ -395,8 +395,9 @@ change from reading as an evidence change (#275). The logic lives in
 `scripts/reproducibility.sh` so it can be run locally exactly as CI runs it.
 It is the regression test for [#24](https://github.com/use-assay/Assay/issues/24):
 three of the ten on-chain hashes embed host-specific transport error text,
-so until #24 is fixed the job is expected to report mismatches from any
-machine whose DNS resolver differs from the attester's.
+so while they are on chain the job is expected to report mismatches from any
+machine whose DNS resolver differs from the attester's, although #24 is fixed
+for new hashes.
 
 It runs weekly (`cron: 0 6 * * 1`) and on demand (`workflow_dispatch`):
 
